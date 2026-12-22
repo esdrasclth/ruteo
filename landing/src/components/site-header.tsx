@@ -143,13 +143,13 @@ export function SiteHeader() {
           {/* `a` y no `Link`: estas tres viven en el panel, que es otro dominio.
               El router no puede navegar ahí en cliente. */}
           <Button asChild variant="ghost" size="sm" className="hidden md:flex">
-            <a href={APP.track}>Rastrear guía</a>
+            <a href={APP.track} data-umami-event="rastreo_abierto">Rastrear guía</a>
           </Button>
           <Button asChild variant="ghost" size="sm" className="hidden sm:flex">
             <a href={APP.login}>Iniciar sesión</a>
           </Button>
           <Button asChild size="sm" className="md:ml-1">
-            <a href={APP.register}>Crear cuenta</a>
+            <a href={APP.register} data-umami-event="registro_abierto">Crear cuenta</a>
           </Button>
 
           <button
@@ -199,6 +199,7 @@ export function SiteHeader() {
           <div className="mt-2 flex flex-col gap-2 border-t border-primary/8 pt-3">
             <a
               href={APP.track}
+              data-umami-event="rastreo_abierto"
               onClick={() => setMenuAbierto(false)}
               className="rounded-lg px-2 py-2.5 text-[15px] font-medium text-primary transition-colors hover:bg-primary/5"
             >

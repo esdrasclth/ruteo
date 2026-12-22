@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { APP } from "@/lib/app-url";
 
-const COLUMNAS: { titulo: string; enlaces: { href: string; label: string }[] }[] =
+const COLUMNAS: { titulo: string; enlaces: { href: string; label: string; evento?: string }[] }[] =
   [
     {
       titulo: "Producto",
@@ -26,9 +26,9 @@ const COLUMNAS: { titulo: string; enlaces: { href: string; label: string }[] }[]
     {
       titulo: "Cuenta",
       enlaces: [
-        { href: APP.track, label: "Rastrear una guía" },
+        { href: APP.track, label: "Rastrear una guía", evento: "rastreo_abierto" },
         { href: APP.login, label: "Iniciar sesión" },
-        { href: APP.register, label: "Crear cuenta" },
+        { href: APP.register, label: "Crear cuenta", evento: "registro_abierto" },
       ],
     },
   ];
@@ -67,6 +67,7 @@ export function SiteFooter() {
                           dos casos interviene el router. */}
                       <a
                         href={e.href}
+                        data-umami-event={e.evento}
                         className="rounded text-sm text-muted-foreground transition-colors hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
                       >
                         {e.label}

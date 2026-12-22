@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import Script from "next/script";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -42,6 +43,14 @@ export default function RootLayout({
           />
         </noscript>
         {children}
+        {/* Umami (sin cookies): visitas de la landing para el reporte semanal.
+            `data-domains` evita contar desarrollo y pruebas. */}
+        <Script
+          src="https://analytics.brandsofts.com/m.js"
+          data-website-id="c34b1a07-542f-432b-b23b-a86c2d719a4b"
+          data-domains="ruteo.brandsofts.com"
+          data-exclude-hash="true"
+        />
       </body>
     </html>
   );

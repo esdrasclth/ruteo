@@ -357,7 +357,7 @@ export default function LandingPage() {
 
                 <div className="mt-8 flex flex-col gap-3 sm:mt-9 sm:flex-row sm:items-center">
                   <Button asChild size="lg" className="h-11 px-6">
-                    <a href={APP.register}>
+                    <a href={APP.register} data-umami-event="registro_abierto">
                       Crear cuenta
                       <ArrowRight className="size-4" />
                     </a>
@@ -370,7 +370,7 @@ export default function LandingPage() {
                     size="lg"
                     className="glass-card h-11 border-transparent px-6 text-primary hover:bg-white"
                   >
-                    <a href={APP.track}>Rastrear una guía</a>
+                    <a href={APP.track} data-umami-event="rastreo_abierto">Rastrear una guía</a>
                   </Button>
                 </div>
 
@@ -730,7 +730,12 @@ export default function LandingPage() {
                   variant={plan.destacado ? "default" : "outline"}
                   className="mt-7 w-full"
                 >
-                  <a href={plan.ventas ? APP.sales : APP.register}>
+                  <a
+                    href={plan.ventas ? APP.sales : APP.register}
+                    data-umami-event={
+                      plan.ventas ? "ventas_abierto" : "registro_abierto"
+                    }
+                  >
                     {plan.ventas ? "Hablar con ventas" : "Empezar gratis"}
                   </a>
                 </Button>
@@ -787,7 +792,7 @@ export default function LandingPage() {
                   size="lg"
                   className="auth-cta h-11 px-6 font-semibold hover:opacity-100"
                 >
-                  <a href={APP.register}>
+                  <a href={APP.register} data-umami-event="registro_abierto">
                     Crear cuenta
                     <ArrowRight className="size-4" />
                   </a>
@@ -798,7 +803,7 @@ export default function LandingPage() {
                   variant="ghost"
                   className="h-11 px-6 text-white/80 hover:bg-white/10 hover:text-white"
                 >
-                  <a href={APP.track}>Ver el rastreo público</a>
+                  <a href={APP.track} data-umami-event="rastreo_abierto">Ver el rastreo público</a>
                 </Button>
               </div>
             </div>
